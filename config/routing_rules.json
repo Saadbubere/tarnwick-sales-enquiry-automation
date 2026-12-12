@@ -1,0 +1,56 @@
+{
+  "_comment": "Tarnwick routing configuration. Edit values here; rule ORDER is fixed in code and documented in docs/ARCHITECTURE.md (Routing precedence).",
+  "company_name": "Tarnwick Climate Services",
+  "office_phone": "[[OFFICE_PHONE_NUMBER - NOT CONFIRMED]]",
+  "office_phone_confirmed": false,
+  "service_desk": {
+    "name": "Service Desk",
+    "email": "servicedesk@tarnwick.example"
+  },
+  "sales_director": {
+    "key": "callum",
+    "name": "Callum Hughes",
+    "role": "Sales Director",
+    "email": "callum.hughes@tarnwick.example"
+  },
+  "estimators": {
+    "dana": {
+      "name": "Dana Whitlock",
+      "role": "Air conditioning estimator",
+      "email": "dana.whitlock@tarnwick.example",
+      "services": ["air_conditioning"]
+    },
+    "marek": {
+      "name": "Marek Zielinski",
+      "role": "Heating, ventilation & larger projects estimator",
+      "email": "marek.zielinski@tarnwick.example",
+      "services": ["heating", "ventilation"]
+    },
+    "jo": {
+      "name": "Jo Parfitt",
+      "role": "Small works coordinator",
+      "email": "jo.parfitt@tarnwick.example",
+      "services": []
+    }
+  },
+  "small_works": {
+    "estimator": "jo",
+    "max_value_gbp": 5000,
+    "_comment": "Only applied when the customer EXPLICITLY states a value/budget whose upper bound is below this figure."
+  },
+  "large_projects": {
+    "estimator": "marek",
+    "min_value_gbp": 50000,
+    "_comment": "ASSUMPTION - threshold for 'larger projects' not supplied by client; confirm with Callum."
+  },
+  "small_works_overrides_discipline": true,
+  "geography": {
+    "reference_name": "Leeds city centre",
+    "reference_lat": 53.7997,
+    "reference_lon": -1.5492,
+    "radius_miles": 60,
+    "borderline_margin_miles": 6
+  },
+  "sla_minutes": 60,
+  "draft_only_mode": true
+}

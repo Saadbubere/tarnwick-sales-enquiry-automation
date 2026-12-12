@@ -1,0 +1,18 @@
+[project]
+name = "tarnwick-enquiry-automation"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E702", "B011"]
+
+[tool.ruff.lint.per-file-ignores]
+"tarnwick/sample_data.py" = ["E501"]  # synthetic message text
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
